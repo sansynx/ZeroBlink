@@ -1,16 +1,30 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+
+const utcClock = () => new Date().toISOString().slice(11, 19);
 
 const Navbar = () => {
+  const [time, setTime] = useState(utcClock);
+
+  useEffect(() => {
+    const id = setInterval(() => setTime(utcClock()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <nav className="site-nav">
-      <div className="container site-nav__inner">
-        <Link to="/" className="logo">
-          ZER<span className="text-accent">0</span>BLINK
+    <header className="site-nav">
+      <div className="site-nav__inner">
+        <Link to="/" className="logo" aria-label="ZeroBlink home">
+          ZER<span>0</span>BLINK
         </Link>
-        <Link to="/archives" className="site-nav__link">Archives <span aria-hidden="true">↗</span></Link>
+        <span className="site-nav__clock" aria-hidden="true">
+          <i /> UTC {time}
+        </span>
+        <NavLink to="/archives" className="site-nav__link">
+          Archives <span aria-hidden="true">↗</span>
+        </NavLink>
       </div>
-    </nav>
+    </header>
   );
 };
 
