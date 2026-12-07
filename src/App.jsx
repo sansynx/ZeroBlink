@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import Shutters from './components/Shutters';
 import Crosshair from './components/Crosshair';
 
 const Writeups = lazy(() => import('./components/Writeups'));
@@ -12,7 +11,6 @@ function App() {
   return (
     <Router>
       <div className="app-shell">
-        <Shutters />
         <Crosshair />
         <Navbar />
 
