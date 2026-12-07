@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import Crosshair from './components/Crosshair';
 
 const Writeups = lazy(() => import('./components/Writeups'));
 const NotFound = lazy(() => import('./components/NotFound'));
@@ -11,7 +10,6 @@ function App() {
   return (
     <Router>
       <div className="app-shell">
-        <Crosshair />
         <Navbar />
 
         <Suspense fallback={<main className="route-loader" aria-live="polite">Loading secure channel...</main>}>
