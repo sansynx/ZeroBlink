@@ -13,17 +13,9 @@ const Navbar = () => {
 
   return (
     <header className="site-nav">
-      <div className="site-nav__inner">
-        <Link to="/" className="logo" aria-label="ZeroBlink home">
-          ZER<span>0</span>BLINK
-        </Link>
-        <span className="site-nav__clock" aria-hidden="true">
-          <i /> UTC {time}
-        </span>
-        <NavLink to="/archives" className="site-nav__link">
-          Archives <span aria-hidden="true">↗</span>
-        </NavLink>
-      </div>
+      <Link to="/" className="logo" aria-label="ZeroBlink home">ZER<span>0</span>BLINK</Link>
+      <span className="site-nav__rec" aria-hidden="true"><i /> REC <time>{time}</time></span>
+      <NavLink to="/archives" className="site-nav__link">Archives</NavLink>
     </header>
   );
 };
