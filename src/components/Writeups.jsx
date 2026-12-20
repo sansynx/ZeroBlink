@@ -36,6 +36,7 @@ const sha256 = async (message) => {
 };
 
 const Vault = ({ onUnlock }) => {
+  const [hintOpen, setHintOpen] = useState(false);
   const [flagInput, setFlagInput] = useState('');
   const [error, setError] = useState('');
   const [isChecking, setIsChecking] = useState(false);
@@ -113,10 +114,21 @@ const Vault = ({ onUnlock }) => {
             </p>
           )}
         </form>
-        <details>
-          <summary>Need a hint?</summary>
-          <p>Check the network requests for a system status update.</p>
-        </details>
+        <div className="hint">
+          <button
+            type="button"
+            aria-controls="archive-hint"
+            aria-expanded={hintOpen}
+            onClick={() => setHintOpen(!hintOpen)}
+          >
+            Need a hint?
+          </button>
+          <div className="disclosure" id="archive-hint" inert={!hintOpen}>
+            <div>
+              <p>Check the network requests for a system status update.</p>
+            </div>
+          </div>
+        </div>
         <Link to="/" className="vault__back">
           ← Back to team
         </Link>

@@ -22,7 +22,7 @@ const Row = ({ id, n, title, meta, open, onToggle, children }) => (
       <span className="row__m">{meta}</span>
       <Plus />
     </button>
-    <div className="row__panel" id={`panel-${id}`} inert={!open}>
+    <div className="disclosure" id={`panel-${id}`} inert={!open}>
       <div>{children}</div>
     </div>
   </li>
@@ -74,28 +74,19 @@ const Home = () => {
 
       <ol className="index">
         {teamMembers.map((m, i) => (
-          <Row
-            key={m.id}
-            id={m.id}
-            n={String(i + 1).padStart(2, '0')}
-            title={m.name}
-            meta={m.role}
-            open={openId === m.id}
-            onToggle={() => toggle(m.id)}
-          >
-            <div className="panel">
-              <span>{m.fullName}</span>
-              <a
-                className="profile-link"
-                href={m.portfolio}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={m.fullName + ' portfolio'}
-              >
-                {new URL(m.portfolio).hostname} <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </Row>
+          <li className="row" key={m.name}>
+            <a className="row__bar member" href={m.portfolio} target="_blank" rel="noopener noreferrer">
+              <span className="row__n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="member__identity">
+                <span className="row__t">{m.name}</span>
+                <span className="member__url">({new URL(m.portfolio).hostname})</span>
+              </span>
+              <span className="row__m">{m.role}</span>
+              <span className="member__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
         ))}
 
         <Row
