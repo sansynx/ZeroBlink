@@ -769,7 +769,51 @@ h3 {
 
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
+  .intro,
+  .doctrine,
+  .row__bar,
+  .site-footer__row,
+  .board__head,
+  .board__legend,
+  .vault form {
+    text-align: center;
+  }
+  .intro__meta,
+  .row__m,
+  .member__identity,
   .panel {
+    justify-content: center;
+  }
+  .intro__meta {
+    flex-direction: column;
+  }
+  .intro__line,
+  .doctrine__text {
+    text-wrap: balance;
+    margin-inline: auto;
+  }
+  .row:hover button .row__t,
+  .row.is-open .row__t {
+    transform: none;
+  }
+  .row__bar > .row__t {
+    grid-area: t;
+  }
+  .row__plus,
+  .member__arrow {
+    justify-self: center;
+  }
+  .vault__entry input {
+    text-align: center;
+  }
+  .hint p {
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .panel {
+    flex-direction: column;
+    text-align: center;
     padding: 0 var(--pad) 18px;
     gap: 0 20px;
   }
@@ -805,6 +849,7 @@ h3 {
     transition: transform 0.4s var(--ease);
   }
   .site-footer__row {
+    align-items: center;
     flex-direction: column;
     gap: 4px;
   }
