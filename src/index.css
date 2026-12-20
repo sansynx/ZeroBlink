@@ -90,12 +90,11 @@ h3 {
   backdrop-filter: blur(10px);
 }
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font: 900 1.5rem/1 var(--font-display);
   letter-spacing: 0.07em;
-}
-.logo span {
-  color: var(--blue);
-  filter: brightness(1.6);
 }
 .site-nav__link {
   position: relative;
@@ -227,15 +226,24 @@ h3 {
 }
 .member__url {
   font-size: clamp(0.8rem, 1.3vw, 1.2rem);
-  text-underline-offset: 4px;
+  font-weight: 500;
 }
 .member__arrow {
   justify-self: end;
   font-size: 1.6rem;
 }
-.member:hover .member__url,
-.member:focus-visible .member__url {
-  text-decoration: underline;
+@media (min-width: 641px) {
+  .member__identity {
+    display: grid;
+    grid-template-columns: min(36vw, 470px) auto;
+  }
+  .member__url {
+    color: var(--mute);
+  }
+  .member:hover .member__url,
+  .member:focus-visible .member__url {
+    color: var(--bone);
+  }
 }
 .member:focus-visible {
   outline-offset: -4px;
@@ -832,12 +840,14 @@ h3 {
   }
   .member__identity {
     grid-area: t;
+    flex-direction: column;
+    gap: 8px;
   }
   .member .row__t {
     font-size: clamp(1.7rem, 9vw, 3.5rem);
   }
   .member__url {
-    font-size: clamp(0.65rem, 3.1vw, 0.875rem);
+    font-size: 0.875rem;
   }
   .member__arrow,
   .row__plus {
